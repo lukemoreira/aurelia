@@ -32,9 +32,11 @@ const pick = (id: string) => {
   emit('choose', id)
 }
 
+// A record's own picture is shown whole: the frame keeps its width and takes the picture's height
+// (88-160 px), the rest letterboxed on the surface. A sized frame (a book's cover, its logo) is fixed.
 const frame = computed(
   () =>
-    `${props.size ?? 'h-[108px] w-[88px]'} flex-none overflow-hidden rounded-card border border-line`,
+    `${props.size ?? (media.value ? 'w-[88px] bg-surface' : 'h-[108px] w-[88px]')} flex-none overflow-hidden rounded-card border border-line`,
 )
 </script>
 
@@ -48,7 +50,13 @@ const frame = computed(
       :class="[frame, editable && 'cursor-pointer hover:border-line-2']"
       @click="editable && (open = true)"
     >
-      <MediaImage v-if="media" :id="media.meta.id" :alt="alt" />
+      <MediaImage
+        v-if="media"
+        :id="media.meta.id"
+        :alt="alt"
+        :fit="size ? 'cover' : 'contain'"
+        :class="!size && '!h-auto max-h-[160px] min-h-[88px]'"
+      />
       <!-- The initials are drawn (before:content), not text in the button: its name is the action. -->
       <span
         v-else
