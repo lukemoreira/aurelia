@@ -7,6 +7,7 @@ import Icon from '@/components/ui/Icon.vue'
 import Menu from '@/components/ui/Menu.vue'
 import Tabs from '@/components/ui/Tabs.vue'
 import Tag from '@/components/ui/Tag.vue'
+import { isPillRole } from '@/components/world/roleChip'
 import { useAppearances } from '@/composables/useAppearances'
 import { useNavigation } from '@/composables/useNavigation'
 import { useOutlineEdits } from '@/composables/useOutlineEdits'
@@ -141,8 +142,11 @@ const role = computed(() => s.record.value?.meta.role?.trim() || s.record.value?
         <p v-if="s.record.value.summary" class="m-0 font-prose text-[15px] italic text-ink-2">
           {{ s.record.value.summary }}
         </p>
+        <p v-if="role && !isPillRole(role)" class="m-0 font-sans text-[13px] text-ink-2">
+          {{ role }}
+        </p>
         <div class="mt-1 flex flex-wrap gap-1.5">
-          <Tag v-if="role" variant="pill">{{ role }}</Tag>
+          <Tag v-if="role && isPillRole(role)" variant="pill" :title="role">{{ role }}</Tag>
           <Tag v-if="appears" variant="pill">{{ appears }}</Tag>
           <Tag variant="pill"><Icon name="globe" :size="13" />{{ s.scope.value }}</Tag>
         </div>
